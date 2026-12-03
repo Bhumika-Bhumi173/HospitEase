@@ -257,3 +257,15 @@ Thumbs.db
 .vscode/
 .idea/
 >>>>>>> 3520993 (Initial HospitEase upload)
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
