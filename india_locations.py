@@ -1,0 +1,320 @@
+"""Complete Indian States, Union Territories, and Districts dataset for HospitEase."""
+
+from __future__ import annotations
+
+from typing import Dict, List, Tuple
+
+INDIA_STATES_DISTRICTS: Dict[str, List[str]] = {
+    "Andhra Pradesh": [
+        "Alluri Sitharama Raju", "Anakapalli", "Ananthapuramu", "Annamayya", "Bapatla",
+        "Chittoor", "Dr. B.R. Ambedkar Konaseema", "East Godavari", "Eluru", "Guntur",
+        "Kakinada", "Krishna", "Kurnool", "Nandyal", "NTR (Vijayawada)", "Palnadu",
+        "Parvathipuram Manyam", "Prakasam", "Sri Potti Sriramulu Nellore",
+        "Sri Sathya Sai", "Srikakulam", "Tirupati", "Visakhapatnam",
+        "Vizianagaram", "West Godavari", "YSR Kadapa",
+    ],
+    "Arunachal Pradesh": [
+        "Anjaw", "Bichom", "Changlang", "Dibang Valley", "East Kameng", "East Siang",
+        "Itanagar Capital Complex", "Kamle", "Keyi Panyor", "Kra Daadi", "Kurung Kumey",
+        "Lepa Rada", "Lohit", "Longding", "Lower Dibang Valley", "Lower Siang",
+        "Lower Subansiri", "Namsai", "Pakke Kessang", "Papum Pare", "Shi Yomi",
+        "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng",
+        "West Siang",
+    ],
+    "Assam": [
+        "Bajali", "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo",
+        "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao",
+        "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup",
+        "Kamrup Metropolitan (Guwahati)", "Karbi Anglong", "Karimganj", "Kokrajhar",
+        "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar",
+        "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri",
+        "West Karbi Anglong",
+    ],
+    "Bihar": [
+        "Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur",
+        "Buxar", "Darbhanga", "East Champaran", "Gaya", "Gopalganj", "Jamui",
+        "Jehanabad", "Kaimur", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai",
+        "Madhepura", "Madhubani", "Munger", "Muzaffarpur", "Nalanda", "Nawada",
+        "Patna", "Purnia", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura",
+        "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran",
+    ],
+    "Chhattisgarh": [
+        "Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur",
+        "Bilaspur", "Dantewada", "Dhamtari", "Durg", "Gariaband",
+        "Gaurela-Pendra-Marwahi", "Janjgir-Champa", "Jashpur", "Kabirdham", "Kanker",
+        "Khairagarh-Chhuikhadan-Gandai", "Kondagaon", "Korba", "Korea", "Mahasamund",
+        "Manendragarh-Chirmiri-Bharatpur", "Mohla-Manpur-Ambagarh Chowki", "Mungeli",
+        "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sakti",
+        "Sarangarh-Bilaigarh", "Sukma", "Surajpur", "Surguja",
+    ],
+    "Goa": ["North Goa (Panaji)", "South Goa (Margao)"],
+    "Gujarat": [
+        "Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha", "Bharuch",
+        "Bhavnagar", "Botad", "Chhota Udaipur", "Dahod", "Dang", "Devbhoomi Dwarka",
+        "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kheda", "Kutch",
+        "Mahisagar", "Mehsana", "Morbi", "Narmada", "Navsari", "Panchmahal", "Patan",
+        "Porbandar", "Rajkot", "Sabarkantha", "Surat", "Surendranagar", "Tapi",
+        "Vadodara", "Valsad",
+    ],
+    "Haryana": [
+        "Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram",
+        "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra",
+        "Mahendragarh", "Nuh", "Palwal", "Panchkula", "Panipat", "Rewari", "Rohtak",
+        "Sirsa", "Sonipat", "Yamunanagar",
+    ],
+    "Himachal Pradesh": [
+        "Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu",
+        "Lahaul and Spiti", "Mandi", "Shimla", "Sirmaur", "Solan", "Una",
+    ],
+    "Jharkhand": [
+        "Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum (Jamshedpur)",
+        "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribagh", "Jamtara", "Khunti",
+        "Koderma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi",
+        "Sahebganj", "Seraikela Kharsawan", "Simdega", "West Singhbhum",
+    ],
+    "Karnataka": [
+        "Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban",
+        "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru", "Chitradurga",
+        "Dakshina Kannada (Mangaluru)", "Davanagere", "Dharwad", "Gadag", "Hassan",
+        "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru",
+        "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi",
+        "Uttara Kannada", "Vijayanagara (Hosapete)", "Vijayapura", "Yadgir",
+    ],
+    "Kerala": [
+        "Alappuzha", "Ernakulam (Kochi)", "Idukki", "Kannur", "Kasaragod", "Kollam",
+        "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta",
+        "Thiruvananthapuram", "Thrissur", "Wayanad",
+    ],
+    "Madhya Pradesh": [
+        "Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani",
+        "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh",
+        "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Indore",
+        "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Maihar", "Mandla",
+        "Mandsaur", "Mauganj", "Morena", "Narmadapuram", "Narsinghpur", "Neemuch",
+        "Niwari", "Pandhurna", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa",
+        "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur",
+        "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha",
+    ],
+    "Maharashtra": [
+        "Ahilyanagar (Ahmednagar)", "Akola", "Amravati", "Beed", "Bhandara",
+        "Buldhana", "Chandrapur", "Chhatrapati Sambhajinagar", "Dharashiv", "Dhule",
+        "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur",
+        "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik",
+        "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara",
+        "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal",
+    ],
+    "Manipur": [
+        "Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West",
+        "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl",
+        "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul",
+    ],
+    "Meghalaya": [
+        "East Garo Hills", "East Jaintia Hills", "East Khasi Hills (Shillong)",
+        "Eastern West Khasi Hills", "North Garo Hills", "Ri Bhoi",
+        "South Garo Hills", "South West Garo Hills", "South West Khasi Hills",
+        "West Garo Hills", "West Jaintia Hills", "West Khasi Hills",
+    ],
+    "Mizoram": [
+        "Aizawl", "Champhai", "Hnahthial", "Khawzawl", "Kolasib", "Lawngtlai",
+        "Lunglei", "Mamit", "Saitual", "Serchhip", "Siaha",
+    ],
+    "Nagaland": [
+        "Chumoukedima", "Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung",
+        "Mon", "Niuland", "Noklak", "Peren", "Phek", "Shamator", "Tseminyu",
+        "Tuensang", "Wokha", "Zunheboto",
+    ],
+    "Odisha": [
+        "Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack",
+        "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur",
+        "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar",
+        "Khordha (Bhubaneswar)", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur",
+        "Nayagarh", "Nuapada", "Puri", "Rayagada", "Sambalpur", "Subarnapur",
+        "Sundargarh",
+    ],
+    "Punjab": [
+        "Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka",
+        "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala",
+        "Ludhiana", "Malerkotla", "Mansa", "Moga", "Mohali (SAS Nagar)",
+        "Pathankot", "Patiala", "Rupnagar", "Sangrur", "Shaheed Bhagat Singh Nagar",
+        "Sri Muktsar Sahib", "Tarn Taran",
+    ],
+    "Rajasthan": [
+        "Ajmer", "Alwar", "Anupgarh", "Balotra", "Banswara", "Baran", "Barmer",
+        "Beawar", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh",
+        "Churu", "Dausa", "Deeg", "Dholpur", "Didwana-Kuchaman", "Dudu", "Dungarpur",
+        "Gangapur City", "Hanumangarh", "Jaipur", "Jaisalmer", "Jalore", "Jhalawar",
+        "Jhunjhunu", "Jodhpur", "Karauli", "Kekri", "Khairthal-Tijara", "Kota",
+        "Kotputli-Behror", "Nagaur", "Neem Ka Thana", "Pali", "Phalodi",
+        "Pratapgarh", "Rajsamand", "Salumbar", "Sanchore", "Sawai Madhopur",
+        "Shahpura", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur",
+    ],
+    "Sikkim": ["Gangtok", "Gyalshing", "Mangan", "Namchi", "Pakyong", "Soreng"],
+    "Tamil Nadu": [
+        "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
+        "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram",
+        "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai",
+        "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai",
+        "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur",
+        "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupathur",
+        "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore",
+        "Viluppuram", "Virudhunagar",
+    ],
+    "Telangana": [
+        "Adilabad", "Bhadradri Kothagudem", "Hanumakonda", "Hyderabad", "Jagtial",
+        "Jangaon", "Jayashankar Bhupalpally", "Jogulamba Gadwal", "Kamareddy",
+        "Karimnagar", "Khammam", "Kumuram Bheem Asifabad", "Mahabubabad",
+        "Mahabubnagar", "Mancherial", "Medak", "Medchal-Malkajgiri", "Mulugu",
+        "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad",
+        "Peddapalli", "Rajanna Sircilla", "Rangareddy", "Sangareddy", "Siddipet",
+        "Suryapet", "Vikarabad", "Wanaparthy", "Warangal", "Yadadri Bhuvanagiri",
+    ],
+    "Tripura": [
+        "Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala",
+        "South Tripura", "Unakoti", "West Tripura (Agartala)",
+    ],
+    "Uttar Pradesh": [
+        "Agra", "Aligarh", "Ambedkar Nagar", "Amethi", "Amroha", "Auraiya",
+        "Ayodhya", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur",
+        "Banda", "Barabanki", "Bareilly", "Basti", "Bhadohi", "Bijnor", "Budaun",
+        "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah",
+        "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddha Nagar (Noida)",
+        "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur",
+        "Hardoi", "Hathras", "Jalaun", "Jaunpur", "Jhansi", "Kannauj",
+        "Kanpur Dehat", "Kanpur Nagar", "Kasganj", "Kaushambi", "Kushinagar",
+        "Lakhimpur Kheri", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba",
+        "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad",
+        "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj", "Raebareli",
+        "Rampur", "Saharanpur", "Sambhal", "Sant Kabir Nagar", "Shahjahanpur",
+        "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra",
+        "Sultanpur", "Unnao", "Varanasi",
+    ],
+    "Uttarakhand": [
+        "Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar",
+        "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal",
+        "Udham Singh Nagar", "Uttarkashi",
+    ],
+    "West Bengal": [
+        "Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur",
+        "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong",
+        "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas",
+        "Paschim Bardhaman", "Paschim Medinipur", "Purba Bardhaman",
+        "Purba Medinipur", "Purulia", "South 24 Parganas", "Uttar Dinajpur",
+    ],
+    # Union Territories
+    "Andaman and Nicobar Islands": ["Nicobar", "North and Middle Andaman", "South Andaman (Port Blair)"],
+    "Chandigarh": ["Chandigarh"],
+    "Dadra and Nagar Haveli and Daman and Diu": ["Dadra and Nagar Haveli", "Daman", "Diu"],
+    "Delhi (NCT)": [
+        "Central Delhi", "East Delhi", "New Delhi", "North Delhi",
+        "North East Delhi", "North West Delhi", "Shahdara", "South Delhi",
+        "South East Delhi", "South West Delhi", "West Delhi",
+    ],
+    "Jammu and Kashmir": [
+        "Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal",
+        "Jammu", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Poonch", "Pulwama",
+        "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur",
+    ],
+    "Ladakh": ["Kargil", "Leh"],
+    "Lakshadweep": ["Lakshadweep"],
+    "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"],
+}
+
+# Representative coordinates (lat, lon) for major hubs & state capitals
+CITY_COORDS: Dict[str, Tuple[float, float]] = {
+    "Ballari": (15.1394, 76.9214),
+    "Bengaluru Urban": (12.9716, 77.5946),
+    "Mysuru": (12.2958, 76.6394),
+    "Vijayanagara (Hosapete)": (15.2689, 76.3909),
+    "Koppal": (15.3452, 76.1548),
+    "Raichur": (16.2076, 77.3463),
+    "Dharwad": (15.4589, 75.0078),
+    "Kalaburagi": (17.3297, 76.8343),
+    "Dakshina Kannada (Mangaluru)": (12.9141, 74.8560),
+    "Hyderabad": (17.3850, 78.4867),
+    "Warangal": (17.9689, 79.5941),
+    "Nizamabad": (18.6725, 78.0941),
+    "Khammam": (17.2473, 80.1514),
+    "Karimnagar": (18.4386, 79.1288),
+    "Visakhapatnam": (17.6868, 83.2185),
+    "NTR (Vijayawada)": (16.5062, 80.6480),
+    "Guntur": (16.3067, 80.4365),
+    "Tirupati": (13.6288, 79.4192),
+    "Kurnool": (15.8281, 78.0373),
+    "Ananthapuramu": (14.6819, 77.6006),
+    "Chennai": (13.0827, 80.2707),
+    "Coimbatore": (11.0168, 76.9558),
+    "Madurai": (9.9252, 78.1198),
+    "Mumbai City": (19.0760, 72.8777),
+    "Pune": (18.5204, 73.8567),
+    "Nagpur": (21.1458, 79.0882),
+    "New Delhi": (28.6139, 77.2090),
+    "Jaipur": (26.9124, 75.7873),
+    "Lucknow": (26.8467, 80.9462),
+    "Kolkata": (22.5726, 88.3639),
+    "Patna": (25.5941, 85.1376),
+    "Bhopal": (23.2599, 77.4126),
+    "Ahmedabad": (23.0225, 72.5714),
+    "Ernakulam (Kochi)": (9.9312, 76.2673),
+    "Thiruvananthapuram": (8.5241, 76.9366),
+    "Khordha (Bhubaneswar)": (20.2961, 85.8245),
+    "Chandigarh": (30.7333, 76.7794),
+    "Kamrup Metropolitan (Guwahati)": (26.1445, 91.7362),
+}
+
+STATE_CAPITALS_COORDS: Dict[str, Tuple[float, float]] = {
+    "Andhra Pradesh": (16.5062, 80.6480),
+    "Arunachal Pradesh": (27.0844, 93.6053),
+    "Assam": (26.1445, 91.7362),
+    "Bihar": (25.5941, 85.1376),
+    "Chhattisgarh": (21.2514, 81.6296),
+    "Goa": (15.4909, 73.8278),
+    "Gujarat": (23.2156, 72.6369),
+    "Haryana": (30.7333, 76.7794),
+    "Himachal Pradesh": (31.1048, 77.1734),
+    "Jharkhand": (23.3441, 85.3096),
+    "Karnataka": (12.9716, 77.5946),
+    "Kerala": (8.5241, 76.9366),
+    "Madhya Pradesh": (23.2599, 77.4126),
+    "Maharashtra": (19.0760, 72.8777),
+    "Manipur": (24.8170, 93.9368),
+    "Meghalaya": (25.5788, 91.8933),
+    "Mizoram": (23.7271, 92.7176),
+    "Nagaland": (25.6751, 94.1086),
+    "Odisha": (20.2961, 85.8245),
+    "Punjab": (30.7333, 76.7794),
+    "Rajasthan": (26.9124, 75.7873),
+    "Sikkim": (27.3389, 88.6065),
+    "Tamil Nadu": (13.0827, 80.2707),
+    "Telangana": (17.3850, 78.4867),
+    "Tripura": (23.8315, 91.2868),
+    "Uttar Pradesh": (26.8467, 80.9462),
+    "Uttarakhand": (30.3165, 78.0322),
+    "West Bengal": (22.5726, 88.3639),
+    "Andaman and Nicobar Islands": (11.6234, 92.7265),
+    "Chandigarh": (30.7333, 76.7794),
+    "Dadra and Nagar Haveli and Daman and Diu": (20.3974, 72.8328),
+    "Delhi (NCT)": (28.6139, 77.2090),
+    "Jammu and Kashmir": (34.0837, 74.7973),
+    "Ladakh": (34.1526, 77.5771),
+    "Lakshadweep": (10.5667, 72.6417),
+    "Puducherry": (11.9416, 79.8083),
+}
+
+
+def get_all_states() -> List[str]:
+    return sorted(INDIA_STATES_DISTRICTS.keys())
+
+
+def get_districts_for_state(state: str) -> List[str]:
+    return INDIA_STATES_DISTRICTS.get(state, [])
+
+
+def get_coords_for_location(state: str, district: str) -> Tuple[float, float]:
+    if district in CITY_COORDS:
+        return CITY_COORDS[district]
+    # Try matching partial district name
+    clean = district.split("(")[0].strip()
+    for k, v in CITY_COORDS.items():
+        if clean.lower() in k.lower():
+            return v
+    return STATE_CAPITALS_COORDS.get(state, (20.5937, 78.9629))
