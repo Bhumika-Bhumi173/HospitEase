@@ -1,0 +1,1 @@
+"""HospitEase Streamlit Frontend Package."""
